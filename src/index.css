@@ -1,0 +1,225 @@
+
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* Your custom CSS here */
+html,body {
+  overflow-x: hidden;
+}
+
+@keyframes rotateCircle {
+  0% {
+    transform: rotate(0deg) translateX(320px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(360deg) translateX(320px) rotate(-360deg);
+    opacity: 0;
+  }
+}
+
+
+:root {
+  /* Light theme colors */
+  --bg-color: #ffffff;
+  --text-color: #1a272c;
+  --sidebar-bg: #fefefe; /* Updated Light sidebar color */
+  --header-bg: #e2eef0;  /* Light header */
+  --card-bg: #efeded;    /* Light card */
+  --hover-bg: #e2eef0;   /* Light hover */
+  --hover-text: #10545f; /* Light hover text */
+}
+
+.dark {
+  /* Dark theme colors */
+  --bg-color: #1a292c;
+  --text-color: #ffffff;
+  --sidebar-bg: #2d3748; /* Dark sidebar */
+  --header-bg: #1f2937;  /* Dark header */
+  --card-bg: #262729;    /* Dark card */
+  --hover-bg: #6d7581;   /* Dark hover */
+  --hover-text: #ededee; /* Dark hover text */
+}
+
+/* Sidebar Styling */
+.sidebar {
+  background-color: var(--sidebar-bg);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.card {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+ 
+}
+
+.header:hover {
+background-color: var(--header-bg);
+color: var(--text-color);
+color: var(--hover-text); /* Change text and icon color */
+transition: background-color 0.3s ease, color 0.3s ease;
+}
+.rotating-circle {
+  animation: rotateCircle 12s linear infinite;
+  position: absolute;
+  top: 250px;
+  right: - 0.01rem;
+}
+
+.rotating-circle:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.rotating-circle:nth-child(2) {
+  animation-delay: 2s;
+}
+
+.rotating-circle:nth-child(3) {
+  animation-delay: 4s;
+}
+
+.rotating-circle:nth-child(4) {
+  animation-delay: 6s;
+}
+
+/* Add this to your CSS */
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Add this CSS for the rotation animation */
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.rotating-image {
+  animation: rotate 5s linear infinite; /* Adjust duration (5s) as needed */
+}
+
+/* Custom gradient border */
+.gradient-border {
+  position: relative; /* Positioning is needed to create the border effect */
+  padding: 10px; /* Space for the border */
+  border-radius: 9999px; /* Fully rounded corners */
+  
+  background: linear-gradient( #FDBA74, #F97316); /* Gradient for the border */
+  
+  border: 3px solid transparent; /* Make the border transparent */
+  z-index: 1
+}
+
+.gradient-border::before {
+  content: ''; /* Necessary to create a pseudo-element */
+  position: absolute; /* Position the pseudo-element to sit as a border */
+  top: 0; left: 0; right: 0; bottom: 0; /* Make it cover the entire border area */
+  background-color: #000024; /* Set the button's background color */
+  border-radius: 9999px; /* Ensure the gradient follows the rounded corners */
+  z-index: -1; /* Place the pseudo-element behind the content */
+}
+
+.language-dropdown {
+  border: 2px solid transparent;
+  background-image: linear-gradient(white, white),
+                    linear-gradient(to right, yellow, orange, purple);
+  background-origin: border-box;
+  background-clip: content-box, border-box;
+  border-radius: 9999px; /* Fully rounded corners */
+  padding: 0.5rem 1rem;
+}
+
+.language-dropdown:hover {
+  /* Optional: add hover effects */
+  border-color: transparent;
+}
+.gradient-square-border {
+  position: relative; /* Positioning is needed to create the border effect */
+  padding: 10px; /* Space for the border */
+  
+  background: linear-gradient( #FDBA74, #F97316); /* Gradient for the border */
+  
+  border: 3px solid transparent; /* Make the border transparent */
+  z-index: 1
+}
+
+.gradient-square-border::before {
+  content: ''; /* Necessary to create a pseudo-element */
+  position: absolute; /* Position the pseudo-element to sit as a border */
+  top: 0; left: 0; right: 0; bottom: 0; /* Make it cover the entire border area */
+  background-color: #08084d; /* Set the button's background color */
+  z-index: -1; /* Place the pseudo-element behind the content */
+}
+
+/* === GLOBAL TAILWIND ANIMATION UTILITIES === */
+@layer utilities {
+  /* ✨ STARFIELD EFFECTS */
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.02; }
+    50% { opacity: 0.06; }
+  }
+  @keyframes twinkle-reverse {
+    0%, 100% { opacity: 0.06; }
+    50% { opacity: 0.02; }
+  }
+  .animate-twinkle {
+    animation: twinkle 4s ease-in-out infinite;
+  }
+  .animate-twinkle-reverse {
+    animation: twinkle-reverse 5s ease-in-out infinite;
+  }
+
+  /* ⚡ ENERGY SWEEP (used in glowing buttons) */
+  @keyframes energy {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  .animate-energy {
+    animation: energy 2s linear infinite;
+  }
+
+  /* 💎 PULSE GLOW (used on cards & borders) */
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+  }
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* 🌠 FADE IN / OUT */
+  @keyframes fadeInFast {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .animate-fadeInFast {
+    animation: fadeInFast 0.3s ease-out forwards;
+  }
+
+  /* 🔄 ROTATE (used in spinning icons or background planets) */
+  @keyframes rotate-slow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  .animate-rotate-slow {
+    animation: rotate-slow 20s linear infinite;
+  }
+
+  /* 💫 FLOAT (optional subtle Y-axis motion for holograms or cards) */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+}
